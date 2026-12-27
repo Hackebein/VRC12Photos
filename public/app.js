@@ -1,5 +1,6 @@
 const BASE_MASK_W = 2048;
 const BASE_MASK_H = 1536;
+const COLLAGE_YEAR = "2026";
 
 const CANVAS_BG = "#f5f3ff";
 
@@ -172,6 +173,21 @@ function drawCover(ctx, img, slot, offset) {
   ctx.drawImage(img, dx, dy, dw, dh);
 }
 
+function drawYear() {
+  // The original masks have 2025 printed vertically beside the hashtag.
+  const whiteFrame = currentMaskSrc === "mask1.png";
+  renderCtx.save();
+  renderCtx.fillStyle = whiteFrame ? "#fff" : "#000";
+  renderCtx.fillRect(28, 28, 84, 204);
+  renderCtx.translate(35, 129);
+  renderCtx.rotate(Math.PI / 2);
+  renderCtx.fillStyle = whiteFrame ? "#000" : "#fff";
+  renderCtx.font = '100 92px "Yu Gothic Light", "Yu Gothic", "Helvetica Neue", system-ui, sans-serif';
+  renderCtx.textAlign = "center";
+  renderCtx.fillText(COLLAGE_YEAR, 0, 0, 192);
+  renderCtx.restore();
+}
+
 function render() {
   renderCtx.setTransform(1, 0, 0, 1, 0, 0);
   renderCtx.clearRect(0, 0, renderW, renderH);
@@ -193,6 +209,7 @@ function render() {
 
   if (maskImg) {
     renderCtx.drawImage(maskImg, 0, 0, renderW, renderH);
+    drawYear();
   }
 
   viewCtx.setTransform(1, 0, 0, 1, 0, 0);
